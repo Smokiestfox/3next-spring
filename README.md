@@ -43,3 +43,5 @@ API nghiệp vụ nhận header `X-Workspace` là UUID riêng của trình duy�
 Image nhận `PORT`, `DB_URL`, `DB_USER` và `DB_PASSWORD`. Bạn cũng có thể cấp `DB_HOST`, `DB_PORT` và `DB_NAME` thay cho `DB_URL`. Compose mặc định bind app vào loopback để dùng local.
 
 `render.yaml` định nghĩa một web service Docker và một PostgreSQL trong cùng vùng Singapore. Render cấp HTTPS cho web service, còn database chỉ mở kết nối private. [Gói miễn phí của Render](https://render.com/docs/free) giới hạn PostgreSQL trong 30 ngày, phù hợp cho demo ngắn hạn với dữ liệu mẫu.
+
+[Mở Blueprint 3Next trên Render](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2FSmokiestfox%2F3next-spring)
