@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>3Next · Việc cần làm</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame bar">
+      <a class="brand" href="/" aria-label="3Next trang chủ"><span aria-hidden="true">3</span>Next</a>
+      <a class="nav-link" href="#tasks">Danh sách việc ↓</a>
+    </div>
+  </header>
+  <main class="frame">
+    <h1>Việc cần làm</h1>
+    <div class="columns">
+      <section class="panel" aria-labelledby="capture-title">
+        <h2 id="capture-title">Ghi nhanh</h2>
+        <form id="capture">
+          <label for="capture-text">Nội dung công việc</label>
+          <textarea id="capture-text" name="text" rows="4" maxlength="2000" required
+            placeholder="Nộp báo cáo ngày mai 17h; gửi slide cho nhóm"></textarea>
+          <p class="hint">Mỗi việc một dòng hoặc ngăn cách bằng dấu chấm phẩy.</p>
+          <div class="action">
+            <label>Nguồn
+              <select name="source">
+                <option value="OTHER">Khác</option><option value="ZALO">Zalo</option>
+                <option value="LMS">LMS</option><option value="EMAIL">Email</option><option value="CLASS">Trên lớp</option>
+              </select>
+            </label>
+            <button type="submit">Tách bản nháp</button>
+          </div>
+        </form>
+        <form id="review" hidden>
+          <h3>Xem lại bản nháp</h3>
+          <p class="hint">Kiểm tra hạn nộp rồi chọn các việc cần lưu.</p>
+          <div id="drafts"></div>
+          <button type="submit">Xác nhận và lưu</button>
+        </form>
+        <p id="capture-status" class="status" role="status"></p>
+      </section>
+      <section class="panel top-panel" aria-labelledby="top-title">
+        <h2 id="top-title">Nên làm tiếp</h2>
+        <form id="budget" class="budget">
+          <label for="budget-minutes">Thời gian rảnh (phút)</label>
+          <div class="action">
+            <input id="budget-minutes" name="minutes" type="number" min="1" max="720" placeholder="Ví dụ 30">
+            <button type="submit" class="secondary">Cập nhật</button>
+          </div>
+        </form>
+        <p id="top-status" class="status" role="status"></p>
+        <ol id="top" class="entries"></ol>
+      </section>
+    </div>
+    <section class="panel list-panel" id="tasks" aria-labelledby="tasks-title">
+      <h2 id="tasks-title">Danh sách việc</h2>
+      <p id="task-status" class="status" role="status"></p>
+      <ul id="task-list" class="entries"></ul>
+    </section>
+  </main>
+  <template id="draft-template">
+    <fieldset class="draft">
+      <legend>Bản nháp</legend>
+      <label class="select-draft"><input name="include" type="checkbox" checked> Lưu việc này</label>
+      <label>Tên việc <input name="title" maxlength="240" required></label>
+      <div class="fields">
+        <label>Ngày đến hạn <input name="dueDate" type="date" min="0001-01-01" max="9999-12-31"></label>
+        <label>Giờ đến hạn <input name="dueTime" type="time"></label>
+        <label>Ưu tiên <select name="priority">
+          <option value="NORMAL">Bình thường</option><option value="HIGH">Cao</option><option value="LOW">Thấp</option>
+        </select></label>
+        <label>Ước tính (phút) <input name="minutes" type="number" min="1" max="720"></label>
+      </div>
+    </fieldset>
+  </template>
+</body>
+</html>

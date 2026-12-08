@@ -1,0 +1,32 @@
+name: Verify
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: next3
+          POSTGRES_USER: next3
+          POSTGRES_PASSWORD: next3-local
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U next3 -d next3"
+          --health-interval 3s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - run: mvn -B verify
+        env:
+          NEXT3_INTEGRATION: 'true'
+      - run: docker build -t next3:ci .

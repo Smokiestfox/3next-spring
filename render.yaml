@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: 3next-spring
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: 3next-spring-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: 3next-spring-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: 3next-spring-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: 3next-spring-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: 3next-spring-db
+          property: password
+databases:
+  - name: 3next-spring-db
+    plan: free
+    region: singapore
+    ipAllowList: []
